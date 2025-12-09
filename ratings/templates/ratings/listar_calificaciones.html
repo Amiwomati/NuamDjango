@@ -1,0 +1,175 @@
+{% extends 'ratings/base.html' %}
+
+{% block title %}Calificaciones - Mantenedor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="bi bi-list-check"></i> Calificaciones Tributarias
+            </h1>
+            <div>
+                <a href="{% url 'crear_monto' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Nuevo Monto
+                </a>
+                <a href="{% url 'crear_factor' %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Nuevo Factor
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Tipo</label>
+                        <select name="tipo" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="MONTO" {% if tipo_filtro == 'MONTO' %}selected{% endif %}>Por Monto</option>
+                            <option value="FACTOR" {% if tipo_filtro == 'FACTOR' %}selected{% endif %}>Por Factor</option>
+                            <option value="NO_INSCRITO" {% if tipo_filtro == 'NO_INSCRITO' %}selected{% endif %}>No Inscrito</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Año</label>
+                        <select name="anio" class="form-select">
+                            <option value="">Todos</option>
+                            {% for anio in anios %}
+                            <option value="{{ anio }}" {% if anio_filtro == anio|stringformat:"s" %}selected{% endif %}>{{ anio }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Corredor</label>
+                        <select name="corredor" class="form-select">
+                            <option value="">Todos</option>
+                            {% for corredor in corredores %}
+                            <option value="{{ corredor.id }}" {% if corredor_filtro == corredor.id|stringformat:"s" %}selected{% endif %}>{{ corredor.codigo }} - {{ corredor.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Búsqueda</label>
+                        <input type="text" name="busqueda" class="form-control" placeholder="Código o nombre..." value="{{ busqueda }}">
+                    </div>
+                    <div class="col-md-1">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Filtrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {% if page_obj %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Corredor</th>
+                                <th>Instrumento</th>
+                                <th>Año</th>
+                                <th>Tipo</th>
+                                <th>Monto</th>
+                                <th>Factores (8-19)</th>
+                                <th>Creado Por</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for calificacion in page_obj %}
+                            <tr>
+                                <td>{{ calificacion.corredor.codigo }}</td>
+                                <td>{{ calificacion.instrumento.codigo }}<br><small class="text-muted">{{ calificacion.instrumento.nombre }}</small></td>
+                                <td>{{ calificacion.anio }}</td>
+                                <td>
+                                    {% if calificacion.tipo == 'MONTO' %}
+                                        <span class="badge bg-primary">Monto</span>
+                                    {% elif calificacion.tipo == 'FACTOR' %}
+                                        <span class="badge bg-success">Factor</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">No Inscrito</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if calificacion.monto %}
+                                        ${{ calificacion.monto|floatformat:2 }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if calificacion.tipo == 'FACTOR' %}
+                                        <small>
+                                            {% if calificacion.factor_8 %}{{ calificacion.factor_8|floatformat:4 }}{% else %}0{% endif %} +
+                                            {% if calificacion.factor_9 %}{{ calificacion.factor_9|floatformat:4 }}{% else %}0{% endif %} + ...
+                                        </small>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ calificacion.creado_por.username|default:"Sistema" }}</td>
+                                <td>
+                                    <a href="{% url 'editar' calificacion.id %}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'eliminar' calificacion.id %}" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paginación -->
+                {% if page_obj.has_other_pages %}
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1{% if tipo_filtro %}&tipo={{ tipo_filtro }}{% endif %}{% if anio_filtro %}&anio={{ anio_filtro }}{% endif %}{% if corredor_filtro %}&corredor={{ corredor_filtro }}{% endif %}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">Primera</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if tipo_filtro %}&tipo={{ tipo_filtro }}{% endif %}{% if anio_filtro %}&anio={{ anio_filtro }}{% endif %}{% if corredor_filtro %}&corredor={{ corredor_filtro }}{% endif %}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">Anterior</a>
+                        </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if tipo_filtro %}&tipo={{ tipo_filtro }}{% endif %}{% if anio_filtro %}&anio={{ anio_filtro }}{% endif %}{% if corredor_filtro %}&corredor={{ corredor_filtro }}{% endif %}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">Siguiente</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if tipo_filtro %}&tipo={{ tipo_filtro }}{% endif %}{% if anio_filtro %}&anio={{ anio_filtro }}{% endif %}{% if corredor_filtro %}&corredor={{ corredor_filtro }}{% endif %}{% if busqueda %}&busqueda={{ busqueda }}{% endif %}">Última</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+                {% else %}
+                <p class="text-muted">No hay calificaciones registradas.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,205 @@
+{% extends 'ratings/base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-{% if editar %}pencil{% else %}plus-circle{% endif %}"></i> {{ titulo }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.corredor.id_for_label }}" class="form-label">{{ form.corredor.label }}</label>
+                            {{ form.corredor }}
+                            {% if form.corredor.errors %}
+                            <div class="text-danger small">{{ form.corredor.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ form.instrumento.id_for_label }}" class="form-label">{{ form.instrumento.label }}</label>
+                            {{ form.instrumento }}
+                            {% if form.instrumento.errors %}
+                            <div class="text-danger small">{{ form.instrumento.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="{{ form.anio.id_for_label }}" class="form-label">{{ form.anio.label }}</label>
+                            {{ form.anio }}
+                            {% if form.anio.errors %}
+                            <div class="text-danger small">{{ form.anio.errors }}</div>
+                            {% endif %}
+                        </div>
+                        {% if tipo == 'MONTO' %}
+                        <div class="col-md-6">
+                            <label for="{{ form.monto.id_for_label }}" class="form-label">{{ form.monto.label }}</label>
+                            {{ form.monto }}
+                            {% if form.monto.errors %}
+                            <div class="text-danger small">{{ form.monto.errors }}</div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if tipo == 'FACTOR' %}
+                    <div class="row mb-3">
+                        <h5>Factores (8-19)</h5>
+                        <p class="text-muted small">La suma de todos los factores debe ser ≤ 1</p>
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_8.id_for_label }}" class="form-label">{{ form.factor_8.label }}</label>
+                                {{ form.factor_8 }}
+                                {% if form.factor_8.errors %}
+                                <div class="text-danger small">{{ form.factor_8.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_9.id_for_label }}" class="form-label">{{ form.factor_9.label }}</label>
+                                {{ form.factor_9 }}
+                                {% if form.factor_9.errors %}
+                                <div class="text-danger small">{{ form.factor_9.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_10.id_for_label }}" class="form-label">{{ form.factor_10.label }}</label>
+                                {{ form.factor_10 }}
+                                {% if form.factor_10.errors %}
+                                <div class="text-danger small">{{ form.factor_10.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_11.id_for_label }}" class="form-label">{{ form.factor_11.label }}</label>
+                                {{ form.factor_11 }}
+                                {% if form.factor_11.errors %}
+                                <div class="text-danger small">{{ form.factor_11.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_12.id_for_label }}" class="form-label">{{ form.factor_12.label }}</label>
+                                {{ form.factor_12 }}
+                                {% if form.factor_12.errors %}
+                                <div class="text-danger small">{{ form.factor_12.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_13.id_for_label }}" class="form-label">{{ form.factor_13.label }}</label>
+                                {{ form.factor_13 }}
+                                {% if form.factor_13.errors %}
+                                <div class="text-danger small">{{ form.factor_13.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_14.id_for_label }}" class="form-label">{{ form.factor_14.label }}</label>
+                                {{ form.factor_14 }}
+                                {% if form.factor_14.errors %}
+                                <div class="text-danger small">{{ form.factor_14.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_15.id_for_label }}" class="form-label">{{ form.factor_15.label }}</label>
+                                {{ form.factor_15 }}
+                                {% if form.factor_15.errors %}
+                                <div class="text-danger small">{{ form.factor_15.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_16.id_for_label }}" class="form-label">{{ form.factor_16.label }}</label>
+                                {{ form.factor_16 }}
+                                {% if form.factor_16.errors %}
+                                <div class="text-danger small">{{ form.factor_16.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_17.id_for_label }}" class="form-label">{{ form.factor_17.label }}</label>
+                                {{ form.factor_17 }}
+                                {% if form.factor_17.errors %}
+                                <div class="text-danger small">{{ form.factor_17.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_18.id_for_label }}" class="form-label">{{ form.factor_18.label }}</label>
+                                {{ form.factor_18 }}
+                                {% if form.factor_18.errors %}
+                                <div class="text-danger small">{{ form.factor_18.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <label for="{{ form.factor_19.id_for_label }}" class="form-label">{{ form.factor_19.label }}</label>
+                                {{ form.factor_19 }}
+                                {% if form.factor_19.errors %}
+                                <div class="text-danger small">{{ form.factor_19.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <strong>Suma total: <span id="suma-factores">0.0000</span></strong>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {{ form.tipo }}
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="{% url 'listar' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> {% if editar %}Actualizar{% else %}Crear{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if tipo == 'FACTOR' %}
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const factorInputs = document.querySelectorAll('.factor-input');
+        const sumaElement = document.getElementById('suma-factores');
+
+        function calcularSuma() {
+            let suma = 0;
+            factorInputs.forEach(input => {
+                suma += parseFloat(input.value) || 0;
+            });
+            sumaElement.textContent = suma.toFixed(4);
+            
+            if (suma > 1.0) {
+                sumaElement.parentElement.classList.add('text-danger');
+                sumaElement.parentElement.classList.remove('text-success');
+            } else {
+                sumaElement.parentElement.classList.remove('text-danger');
+                sumaElement.parentElement.classList.add('text-success');
+            }
+        }
+
+        factorInputs.forEach(input => {
+            input.addEventListener('input', calcularSuma);
+        });
+
+        calcularSuma();
+    });
+</script>
+{% endblock %}
+{% endif %}
+{% endblock %}
+

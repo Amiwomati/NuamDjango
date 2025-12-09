@@ -1,0 +1,70 @@
+{% extends 'ratings/base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-upload"></i> {{ titulo }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.archivo.id_for_label }}" class="form-label">{{ form.archivo.label }}</label>
+                        {{ form.archivo }}
+                        {% if form.archivo.help_text %}
+                        <div class="form-text">{{ form.archivo.help_text }}</div>
+                        {% endif %}
+                        {% if form.archivo.errors %}
+                        <div class="text-danger small">{{ form.archivo.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h6><i class="bi bi-info-circle"></i> Formato del archivo CSV:</h6>
+                        {% if tipo == 'montos' %}
+                        <p class="mb-0">
+                            El archivo debe contener las siguientes columnas (separadas por comas):<br>
+                            <code>corredor_codigo,instrumento_codigo,año,monto</code>
+                        </p>
+                        <p class="mt-2 mb-0">
+                            <strong>Ejemplo:</strong><br>
+                            <code>COR001,INST001,2024,1500000.50</code>
+                        </p>
+                        {% else %}
+                        <p class="mb-0">
+                            El archivo debe contener las siguientes columnas (separadas por comas):<br>
+                            <code>corredor_codigo,instrumento_codigo,año,factor_8,factor_9,factor_10,factor_11,factor_12,factor_13,factor_14,factor_15,factor_16,factor_17,factor_18,factor_19</code>
+                        </p>
+                        <p class="mt-2 mb-0">
+                            <strong>Ejemplo:</strong><br>
+                            <code>COR001,INST001,2024,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1</code>
+                        </p>
+                        <p class="mt-2 mb-0 text-warning">
+                            <strong>Importante:</strong> La suma de los factores 8-19 debe ser ≤ 1
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'listar' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-upload"></i> Cargar Archivo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

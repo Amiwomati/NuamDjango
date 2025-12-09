@@ -1,0 +1,38 @@
+{% extends 'ratings/base.html' %}
+
+{% block title %}Eliminar Instrumento{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+                </h4>
+            </div>
+            <div class="card-body">
+                <p>¿Está seguro de que desea eliminar este instrumento?</p>
+                <div class="alert alert-warning">
+                    <strong>Código:</strong> {{ instrumento.codigo }}<br>
+                    <strong>Nombre:</strong> {{ instrumento.nombre }}<br>
+                    <strong>Tipo:</strong> {% if instrumento.es_inscrito %}Inscrito{% else %}No Inscrito{% endif %}
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'listar_instrumentos' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
